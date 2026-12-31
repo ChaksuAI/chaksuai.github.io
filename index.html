@@ -163,8 +163,7 @@ a{color:inherit}
 .news-track-wrap::before,.news-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
 .news-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg-warm),transparent)}
 .news-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg-warm),transparent)}
-.news-track{display:flex;gap:20px;animation:scrollX 45s linear infinite;width:max-content;padding:4px}
-.news-track:hover{animation-play-state:paused}
+.news-track{display:flex;width:max-content;padding:4px 0}
 .news-card{width:300px;background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:24px;flex-shrink:0;transition:transform .25s, box-shadow .25s, border-color .25s;display:flex;flex-direction:column}
 .news-card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--bd2)}
 .news-badge{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.07em;color:var(--gr);background:var(--gr-light);padding:3px 9px;border-radius:20px;margin-bottom:12px;align-self:flex-start}
@@ -174,6 +173,14 @@ a{color:inherit}
 .news-date{font-size:11.5px;color:var(--tx3)}
 .news-link{font-size:12.5px;font-weight:500;color:var(--sa);text-decoration:none}
 .news-link:hover{text-decoration:underline}
+
+/* ── FLYERS ── */
+.flyers-track-wrap{overflow:hidden;position:relative;padding:4px 0;max-width:1300px;margin:0 auto}
+.flyers-track-wrap::before,.flyers-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.flyers-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+.flyers-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.flyers-track{display:flex;width:max-content;padding:4px 0}
+.flyers-img{display:block;flex-shrink:0;height:clamp(280px,40vw,460px);width:auto;border:1px solid var(--bd);border-radius:var(--r)}
 
 /* ── GALLERY ── */
 .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1300px;margin:0 auto}
@@ -191,7 +198,6 @@ a{color:inherit}
 .lb-prev{left:16px;top:50%;transform:translateY(-50%)}
 .lb-next{right:16px;top:50%;transform:translateY(-50%)}
 .lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:oklch(85% 0.01 255);font-size:13px;letter-spacing:.05em}
-@keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* ── TEAM ── */
 .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px;max-width:1100px;margin:0 auto}
@@ -490,8 +496,9 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
   </div>
 </section>
 
+
 <!-- ── GALLERY ── -->
-<section class="sec" id="gallery">
+<section class="sec sec-alt" id="gallery">
   <div class="sec-hd rv">
     <span class="sec-lbl">Gallery</span>
     <h2 class="sec-title">We Were There At</h2>
@@ -509,7 +516,7 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
 </div>
 
 <!-- ── TEAM ── -->
-<section class="sec sec-alt" id="team">
+<section class="sec" id="team">
   <div class="sec-hd rv">
     <span class="sec-lbl">People</span>
     <h2 class="sec-title">Meet Our Team</h2>
@@ -518,8 +525,20 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
   <div class="team-grid" id="teamGrid"></div>
 </section>
 
+<!-- ── Flyers ── -->
+<section class="sec" id="flyers">
+  <div class="sec-hd rv">
+    <!-- <span class="sec-lbl">Latest</span> -->
+    <!-- <h2 class="sec-title">News &amp; Updates</h2> -->
+    <!-- <p class="sec-sub">Recent milestones, events, and announcements from the ChākṣuAI team.</p> -->
+  </div>
+  <div class="flyers-track-wrap rv">
+    <div class="flyers-track" id="flyersTrack"></div>
+  </div>
+</section>
+
 <!-- ── PUBLICATIONS ── -->
-<section class="sec" id="publications">
+<section class="sec sec-alt" id="publications">
   <div class="sec-hd rv">
     <span class="sec-lbl">Research</span>
     <h2 class="sec-title">Publications</h2>
@@ -724,6 +743,41 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
     featGrid.appendChild(d);
   });
 
+  // ── SIDE SCROLL ──
+  // Fills `track` with items and scrolls them sideways in an endless loop.
+  //   items:        array of data, one entry per card
+  //   render:       function(item) that returns the element for that item
+  //   duration:     seconds for one full pass of the items (higher = slower)
+  //   gap:          px between items
+  //   direction:    'left' or 'right'
+  //   pauseOnHover: stop while the mouse is over the track
+  //   copies:       times the list is repeated; raise it if a short list leaves a blank area
+  function sideScroll(track, options){
+    const o = Object.assign({ duration: 45, gap: 20, direction: 'left', pauseOnHover: true, copies: 3 }, options);
+    for (let c = 0; c < o.copies; c++) {
+      o.items.forEach(function(item){
+        const el = o.render(item);
+        // Margin rather than flex gap, so every copy is exactly the same width and the loop has no jump
+        el.style.marginRight = o.gap + 'px';
+        if (c > 0) {
+          // Repeats are visual only: hide them from screen readers and tabbing
+          el.setAttribute('aria-hidden', 'true');
+          el.querySelectorAll('a, button').forEach(function(f){ f.tabIndex = -1; });
+        }
+        track.appendChild(el);
+      });
+    }
+    const anim = track.animate(
+      [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-100 / o.copies) + '%)' }],
+      { duration: o.duration * 1000, iterations: Infinity, easing: 'linear', direction: o.direction === 'right' ? 'reverse' : 'normal' }
+    );
+    if (o.pauseOnHover) {
+      track.addEventListener('mouseenter', function(){ anim.pause(); });
+      track.addEventListener('mouseleave', function(){ anim.play(); });
+    }
+    return anim;
+  }
+
   // ── NEWS ──
   const NEWS = [
     { badge: 'Course',     title: 'SPARC Course on Human Perception &amp; Image Analysis',
@@ -739,10 +793,7 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
       desc: 'Received Kotak IISc AI-ML Centre grant approval to expand ChākṣuAI deployment across rural districts in Karnataka and Uttar Pradesh.',
       date: 'Nov 25, 2024', link: '#', linkLabel: 'Read more →', external: false }
   ];
-  const newsTrack = document.getElementById('newsTrack');
-  // Duplicate the list so the auto-scroll ticker loops seamlessly (matches WWT pattern)
-  const newsDouble = NEWS.concat(NEWS);
-  newsDouble.forEach(function(n){
+  function newsCard(n){
     const extAttrs = n.external ? ' target="_blank" rel="noopener"' : '';
     const card = document.createElement('article');
     card.className = 'news-card';
@@ -754,8 +805,31 @@ footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20
         '<span class="news-date">'+n.date+'</span>'+
         '<a class="news-link" href="'+n.link+'"'+extAttrs+'>'+n.linkLabel+'</a>'+
       '</div>';
-    newsTrack.appendChild(card);
-  });
+    return card;
+  }
+  sideScroll(document.getElementById('newsTrack'), { items: NEWS, render: newsCard, duration: 45 });
+
+  // ── FLYERS ──
+  // Paths are URL-encoded because the file names contain spaces and accented letters
+  const FLYERS = [
+    { src: 'assets/webp/ChaksuAI_Flyer_Vantage_2026%20(1).webp', w: 2479, h: 3508,
+      alt: 'ChākṣuAI flyer: blindness is preventable, if detected early' },
+    { src: 'assets/webp/Cha%CC%81ks%CC%A7uAI%20tri-fold%20brochure%20latest-1.webp', w: 3509, h: 2481,
+      alt: 'ChākṣuAI tri-fold brochure, outside: the challenge, platform access and contact details' },
+    { src: 'assets/webp/Cha%CC%81ks%CC%A7uAI%20tri-fold%20brochure%20latest-2.webp', w: 3509, h: 2481,
+      alt: 'ChākṣuAI tri-fold brochure, inside: workflow, conditions screened and performance metrics' }
+  ];
+  function flyerImg(f){
+    const img = document.createElement('img');
+    img.className = 'flyers-img';
+    img.loading = 'lazy';
+    img.width = f.w;
+    img.height = f.h;
+    img.alt = f.alt;
+    img.src = f.src;
+    return img;
+  }
+  sideScroll(document.getElementById('flyersTrack'), { items: FLYERS, render: flyerImg, duration: 45 });
 
   // ── GALLERY (grid + lightbox) ──
   // Built by Jekyll from every image in assets/images/carousel/ (see #galData)
