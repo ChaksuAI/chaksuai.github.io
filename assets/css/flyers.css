@@ -4,4 +4,5 @@
 .flyers-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
 .flyers-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
 .flyers-track{display:flex;width:max-content;padding:4px 0}
-.flyers-img{display:block;flex-shrink:0;height:clamp(280px,40vw,460px);width:auto;border:1px solid var(--bd);border-radius:var(--r)}
+.flyers-img{display:block;flex-shrink:0;height:clamp(280px,40vw,460px);width:auto;border:1px solid var(--bd);border-radius:var(--r);transition:transform .25s, box-shadow .25s, border-color .25s}
+.flyers-img:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--bd2)}
