@@ -1,0 +1,7 @@
+/* ── FLYERS ── */
+.flyers-track-wrap{overflow:hidden;position:relative;padding:4px 0;max-width:1300px;margin:0 auto}
+.flyers-track-wrap::before,.flyers-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.flyers-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+.flyers-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.flyers-track{display:flex;width:max-content;padding:4px 0}
+.flyers-img{display:block;flex-shrink:0;height:clamp(280px,40vw,460px);width:auto;border:1px solid var(--bd);border-radius:var(--r)}

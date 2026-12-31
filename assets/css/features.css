@@ -1,0 +1,12 @@
+/* ── FEATURES ── */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:0 auto}
+.feat-item{display:flex;gap:14px;align-items:flex-start;padding:20px 22px;background:#fff;border:1px solid var(--bd);border-radius:var(--r);transition:border-color .2s, transform .2s}
+.feat-item:hover{border-color:var(--sa);transform:translateX(3px)}
+.feat-dot{width:8px;height:8px;background:var(--sa);border-radius:50%;flex-shrink:0;margin-top:7px}
+.feat-text{font-size:14px;color:var(--tx);line-height:1.55}
+.feat-text strong{font-weight:500;display:block;margin-bottom:2px;color:var(--tx)}
+.feat-text span{color:var(--tx2);font-weight:300}
+
+@media(max-width:1024px){
+  .feat-grid{grid-template-columns:1fr}
+}

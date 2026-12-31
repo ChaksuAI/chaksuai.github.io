@@ -1,0 +1,18 @@
+/* ── FOOTER (aligned with Django app base.html) ── */
+footer{background:var(--bg-dark);color:oklch(80% 0.01 255);padding:22px clamp(20px,5vw,64px);border-top:1px solid oklch(30% 0.018 255)}
+.foot-in{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff}
+.foot-brand img{width:26px;height:26px;object-fit:contain}
+.foot-wm{font-family:'Cormorant Garant',serif;font-weight:600;font-size:17px;letter-spacing:-.02em;color:#fff}
+.foot-wm span{color:var(--sa)}
+.foot-copy{font-size:12.5px;color:oklch(72% 0.012 255);text-align:center}
+.foot-sk{font-family:'Noto Serif Devanagari',serif;font-size:15px;letter-spacing:.04em;color:var(--sa);white-space:nowrap}
+.foot-org{max-width:1300px;margin:14px auto 0;padding-top:14px;border-top:1px solid oklch(30% 0.018 255);font-size:12px;line-height:1.6;color:oklch(68% 0.012 255);text-align:center}
+.foot-org p{max-width:880px;margin:0 auto}
+.foot-org p+p{margin-top:6px}
+.foot-org a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+@media(max-width:720px){
+  .foot-in{justify-content:center;text-align:center}
+  .foot-sk{font-size:14px}
+}

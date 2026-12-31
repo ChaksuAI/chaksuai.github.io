@@ -1,0 +1,28 @@
+/* ── BASE: design tokens, reset, page defaults ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sa:oklch(72% 0.19 52);
+  --sa-hover:oklch(66% 0.19 52);
+  --sa-dim:oklch(72% 0.19 52 / 0.12);
+  --sa-light:oklch(93% 0.07 52);
+  --gr:oklch(36% 0.14 155);
+  --gr-light:oklch(93% 0.06 155);
+  --bg:oklch(98.5% 0.007 80);
+  --bg-warm:oklch(96.5% 0.012 75);
+  --bg-dark:oklch(15% 0.025 255);
+  --tx:oklch(18% 0.015 255);
+  --tx2:oklch(50% 0.018 255);
+  --tx3:oklch(72% 0.012 255);
+  --bd:oklch(88% 0.010 75);
+  --bd2:oklch(80% 0.015 75);
+  --sh:0 4px 20px oklch(18% 0.015 255 / 0.07);
+  --sh2:0 12px 48px oklch(18% 0.015 255 / 0.11);
+  --r:6px;
+  --rl:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-warm)}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+a{color:inherit}
