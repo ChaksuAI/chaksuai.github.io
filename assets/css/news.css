@@ -1,0 +1,15 @@
+/* ── NEWS ── */
+.news-track-wrap{overflow:hidden;position:relative;padding:4px 0;max-width:1300px;margin:0 auto}
+.news-track-wrap::before,.news-track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none}
+.news-track-wrap::before{left:0;background:linear-gradient(to right,var(--bg-warm),transparent)}
+.news-track-wrap::after{right:0;background:linear-gradient(to left,var(--bg-warm),transparent)}
+.news-track{display:flex;width:max-content;padding:4px 0}
+.news-card{width:300px;background:#fff;border:1px solid var(--bd);border-radius:var(--rl);padding:24px;flex-shrink:0;transition:transform .25s, box-shadow .25s, border-color .25s;display:flex;flex-direction:column}
+.news-card:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--bd2)}
+.news-badge{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.07em;color:var(--gr);background:var(--gr-light);padding:3px 9px;border-radius:20px;margin-bottom:12px;align-self:flex-start}
+.news-title{font-family:'Cormorant Garant',serif;font-size:18px;font-weight:500;line-height:1.25;margin-bottom:8px;color:var(--tx)}
+.news-desc{font-size:13px;color:var(--tx2);line-height:1.55;margin-bottom:16px;flex:1}
+.news-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.news-date{font-size:11.5px;color:var(--tx3)}
+.news-link{font-size:12.5px;font-weight:500;color:var(--sa);text-decoration:none}
+.news-link:hover{text-decoration:underline}

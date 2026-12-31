@@ -1,0 +1,26 @@
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,64px);background:oklch(98.5% 0.007 80 / 0.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);transition:box-shadow .3s}
+.nav.s{box-shadow:var(--sh)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:34px;height:34px;object-fit:contain}
+.nav-wm{font-family:'Cormorant Garant',serif;font-weight:600;font-size:21px;color:var(--tx);letter-spacing:-.02em}
+.nav-wm span{color:var(--sa)}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,36px)}
+.nav-a{font-size:13.5px;color:var(--tx2);text-decoration:none;transition:color .2s;background:none;border:none;cursor:pointer;font-family:inherit}
+.nav-a:hover{color:var(--tx)}
+.nav-cta{font-size:13px;font-weight:500;color:#fff;background:var(--sa);padding:9px 22px;border-radius:var(--r);text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 14px oklch(72% 0.19 52 / 0.3);display:inline-flex;align-items:center;gap:6px}
+.nav-cta:hover{background:var(--sa-hover);transform:translateY(-1px);box-shadow:0 6px 18px oklch(72% 0.19 52 / 0.4)}
+.nav-menu-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none}
+.nav-menu-btn span{display:block;width:22px;height:2px;background:var(--tx);border-radius:2px;transition:transform .3s, opacity .3s}
+.nav-menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-menu-btn.open span:nth-child(2){opacity:0}
+.nav-menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-mobile{display:none;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--bd);flex-direction:column;padding:20px clamp(20px,5vw,64px);gap:16px;z-index:199;box-shadow:var(--sh)}
+.nav-mobile.open{display:flex}
+.nav-mobile .nav-a{font-size:15px;padding:8px 0;border-bottom:1px solid var(--bd);text-align:left}
+.nav-mobile .nav-cta{align-self:flex-start;margin-top:4px}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-menu-btn{display:flex}
+}

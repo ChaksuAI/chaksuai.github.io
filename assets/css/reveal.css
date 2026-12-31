@@ -1,0 +1,3 @@
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .65s ease, transform .65s ease}
+.rv.visible{opacity:1;transform:none}
